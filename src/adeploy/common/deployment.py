@@ -167,7 +167,7 @@ class Deployment:
     def clean_build_dir(self):
         dirs_to_remove = [
             self.manifests_dir,  # Contains the rendered manifests
-            self.build_dir / self.name,  # Contains secrets
+            self.build_dir / self.name / "secrets" / self.namespace / self.release,
         ]
 
         for d in dirs_to_remove:
